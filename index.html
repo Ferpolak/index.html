@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen de Inducción de Seguridad - Polaquimia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Work+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --verde-polaquimia: #7CB342;
+            --azul-navy: #1B3668;
+            --blanco: #FFFFFF;
+            --gris-oscuro: #2D3748;
+            --gris-claro: #E2E8F0;
+            --verde-exito: #059669;
+            --rojo-error: #DC2626;
+            --amarillo: #FFD700;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--azul-navy) 0%, var(--verde-polaquimia) 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header .logo {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        /* Pantalla de inicio */
+        .start-screen {
+            text-align: center;
+        }
+
+        .start-screen h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            color: var(--azul-navy);
+            margin-bottom: 20px;
+        }
+
+        .start-screen p {
+            color: var(--gris-oscuro);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: var(--gris-claro);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 5px solid var(--verde-polaquimia);
+        }
+
+        .info-box h3 {
+            color: var(--azul-navy);
+            margin-bottom: 10px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .info-box li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--verde-polaquimia);
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin: 30px 0;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--azul-navy);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--gris-claro);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-family: 'Work Sans', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--verde-polaquimia);
+        }
+
+        .btn {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--verde-polaquimia) 0%, var(--azul-navy) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(124, 179, 66, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 179, 66, 0.6);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Quiz screen */
+        .quiz-screen {
+            display: none;
+        }
+
+        .progress-bar {
+            background: var(--gris-claro);
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--verde-polaquimia) 0%, var(--azul-navy) 100%);
+            transition: width 0.5s;
+        }
+
+        .question-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--azul-navy);
+        }
+
+        .score {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--verde-polaquimia);
+        }
+
+        .question-box {
+            background: var(--gris-claro);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--azul-navy);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option {
+            background: white;
+            padding: 18px 25px;
+            border-radius: 10px;
+            border: 2px solid var(--gris-claro);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .option:hover {
+            border-color: var(--verde-polaquimia);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: var(--azul-navy);
+            background: rgba(27, 58, 104, 0.05);
+        }
+
+        .option.correct {
+            border-color: var(--verde-exito);
+            background: rgba(5, 150, 105, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--rojo-error);
+            background: rgba(220, 38, 38, 0.1);
+        }
+
+        .option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .option-letter {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--gris-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .option.correct .option-letter {
+            background: var(--verde-exito);
+            color: white;
+        }
+
+        .option.incorrect .option-letter {
+            background: var(--rojo-error);
+            color: white;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+            animation: slideDown 0.3s;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feedback.correct {
+            background: rgba(5, 150, 105, 0.15);
+            border-left: 5px solid var(--verde-exito);
+        }
+
+        .feedback.incorrect {
+            background: rgba(220, 38, 38, 0.15);
+            border-left: 5px solid var(--rojo-error);
+        }
+
+        .feedback-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .feedback.correct .feedback-title {
+            color: var(--verde-exito);
+        }
+
+        .feedback.incorrect .feedback-title {
+            color: var(--rojo-error);
+        }
+
+        .feedback-text {
+            color: var(--gris-oscuro);
+            line-height: 1.5;
+        }
+
+        .next-btn-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* Results screen */
+        .results-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .results-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .results-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .results-score {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .results-message {
+            font-size: 1.2rem;
+            color: var(--gris-oscuro);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Certificate */
+        .certificate {
+            background: white;
+            border: 10px solid var(--verde-polaquimia);
+            border-radius: 15px;
+            padding: 40px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .certificate-header {
+            border-bottom: 3px solid var(--azul-navy);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .certificate-logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--azul-navy);
+            margin-bottom: 5px;
+        }
+
+        .certificate-subtitle {
+            color: var(--verde-polaquimia);
+            font-size: 1.1rem;
+        }
+
+        .certificate-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--azul-navy);
+            margin-bottom: 20px;
+        }
+
+        .certificate-text {
+            font-size: 1.1rem;
+            color: var(--gris-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .certificate-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--verde-polaquimia);
+            margin: 25px 0;
+            border-bottom: 2px solid var(--gris-claro);
+            padding-bottom: 10px;
+        }
+
+        .certificate-footer {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 2px solid var(--gris-claro);
+            padding-top: 20px;
+        }
+
+        .certificate-date, .certificate-score-detail {
+            font-size: 0.9rem;
+            color: var(--gris-oscuro);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .btn, .next-btn-container {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            .content {
+                padding: 20px;
+            }
+            .certificate {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <span>🌿</span>
+                <span>polaquimia</span>
+            </div>
+            <h1>Examen de Inducción de Seguridad</h1>
+        </div>
+
+        <div class="content">
+            <!-- Pantalla de inicio -->
+            <div class="start-screen" id="startScreen">
+                <h2>Bienvenido al Examen de Certificación</h2>
+                <p>Para completar su inducción de seguridad, debe aprobar este examen con un mínimo de 7 respuestas correctas de 10.</p>
+                
+                <div class="info-box">
+                    <h3>📋 Información del Examen</h3>
+                    <ul>
+                        <li>10 preguntas de opción múltiple</li>
+                        <li>Cada pregunta tiene 3 opciones de respuesta</li>
+                        <li>Recibirá retroalimentación inmediata después de cada respuesta</li>
+                        <li>Calificación mínima para aprobar: 70% (7/10)</li>
+                        <li>Recibirá un certificado al aprobar el examen</li>
+                    </ul>
+                </div>
+
+                <div class="input-group">
+                    <label for="userName">Ingrese su nombre completo:</label>
+                    <input type="text" id="userName" placeholder="Ej: Juan Pérez García" required>
+                </div>
+
+                <button class="btn" onclick="startQuiz()">Iniciar Examen</button>
+            </div>
+
+            <!-- Pantalla del quiz -->
+            <div class="quiz-screen" id="quizScreen">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+
+                <div class="question-info">
+                    <div class="question-number" id="questionNumber">Pregunta 1 de 10</div>
+                    <div class="score" id="currentScore">Puntuación: 0/0</div>
+                </div>
+
+                <div class="question-box">
+                    <div class="question-text" id="questionText"></div>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+
+                <div class="feedback" id="feedback">
+                    <div class="feedback-title" id="feedbackTitle"></div>
+                    <div class="feedback-text" id="feedbackText"></div>
+                </div>
+
+                <div class="next-btn-container">
+                    <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">Siguiente Pregunta</button>
+                </div>
+            </div>
+
+            <!-- Pantalla de resultados -->
+            <div class="results-screen" id="resultsScreen">
+                <div class="results-icon" id="resultsIcon"></div>
+                <div class="results-title" id="resultsTitle"></div>
+                <div class="results-score" id="resultsScore"></div>
+                <div class="results-message" id="resultsMessage"></div>
+
+                <div id="certificateContainer"></div>
+
+                <button class="btn" onclick="location.reload()">Volver a Intentar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Preguntas del examen
+        const questions = [
+            {
+                question: "¿Cuál es la regla MÁS IMPORTANTE al circular dentro de la planta Polaquimia?",
+                options: [
+                    "Usar zapatos de seguridad en todo momento",
+                    "NUNCA circular solo, siempre debe estar acompañado por personal autorizado",
+                    "Portar el gafete de visitante de manera visible"
+                ],
+                correct: 1,
+                explanation: "El acompañamiento obligatorio es CRÍTICO para su seguridad. Nunca debe circular solo, debe estar con personal autorizado en TODO MOMENTO desde el inicio hasta el final de su visita."
+            },
+            {
+                question: "En caso de escuchar la alarma de emergencia, ¿cuál es el PRIMER paso que debe seguir?",
+                options: [
+                    "Colocarse inmediatamente el respirador de media cara",
+                    "Mantener la calma y suspender toda actividad",
+                    "Correr hacia la salida más cercana"
+                ],
+                correct: 1,
+                explanation: "Lo primero es MANTENER LA CALMA y suspender toda actividad. Luego se coloca el respirador y sigue las rutas de evacuación. Nunca debe correr, sino caminar de manera constante."
+            },
+            {
+                question: "¿Cuál de estos elementos NO está permitido ingresar a la planta bajo ninguna circunstancia?",
+                options: [
+                    "Computadora portátil registrada",
+                    "Cigarros, encendedor o cerillos",
+                    "Reloj de pulsera ajustado"
+                ],
+                correct: 1,
+                explanation: "La planta es 100% LIBRE DE HUMO. Está estrictamente prohibido el ingreso de cigarros, encendedor, cerillos y cualquier equipo o sustancia flamable. La computadora puede ingresar si se registra."
+            },
+            {
+                question: "¿Cuándo debe portar el respirador de media cara durante su visita?",
+                options: [
+                    "En todo momento mientras esté en áreas de proceso",
+                    "SOLO en caso de emergencia, en condiciones normales debe mantenerse en su bolsa",
+                    "Únicamente cuando lo indique el supervisor de área"
+                ],
+                correct: 1,
+                explanation: "El respirador de media cara es EXCLUSIVO PARA EMERGENCIAS. En condiciones normales debe mantenerse y portarse en su bolsa correspondiente. Solo se coloca cuando suena la alarma de emergencia."
+            },
+            {
+                question: "En zonas de interacción vehicular, ¿quién tiene la prioridad de circulación?",
+                options: [
+                    "El peatón, ya que es más vulnerable",
+                    "El vehículo SIEMPRE tiene prioridad debido a su capacidad limitada de frenado y visibilidad",
+                    "Depende de la señalización del área"
+                ],
+                correct: 1,
+                explanation: "El VEHÍCULO SIEMPRE tiene la prioridad. Su capacidad de frenado y visibilidad es limitada. Los peatones deben usar los pasillos delimitados y tener extrema precaución al cruzar."
+            },
+            {
+                question: "¿Cuál es la distancia mínima de seguridad que debe mantener respecto a un montacargas en operación?",
+                options: [
+                    "1 metro",
+                    "2 metros",
+                    "3 metros"
+                ],
+                correct: 2,
+                explanation: "Los montacargas giran sobre su eje trasero, lo que hace que la parte posterior se desplace lateralmente con fuerza. Debe mantener una distancia mínima de 3 METROS para evitar ser golpeado."
+            },
+            {
+                question: "¿Qué debe hacer ANTES de cruzar una vía o área de circulación vehicular?",
+                options: [
+                    "Esperar a que no haya vehículos a la vista y cruzar rápidamente",
+                    "Aplicar la regla 'PARE, MIRE y ESCUCHE' y establecer contacto visual con el operador",
+                    "Seguir caminando confiando en que el conductor lo verá"
+                ],
+                correct: 1,
+                explanation: "Debe aplicar 'PARE, MIRE y ESCUCHE'. Antes de cruzar, debe establecer contacto visual con el operador del vehículo y esperar su confirmación física para asegurar que lo ha visto."
+            },
+            {
+                question: "Si tiene autorización para circular con vehículo dentro de la planta, ¿cuál es la velocidad máxima permitida?",
+                options: [
+                    "10 km/h",
+                    "20 km/h",
+                    "30 km/h"
+                ],
+                correct: 0,
+                explanation: "La velocidad máxima permitida dentro de la planta es de 10 km/h. Además, debe circular con luces intermitentes encendidas y todos los ocupantes deben usar cinturón de seguridad."
+            },
+            {
+                question: "¿Cuál de estos NO es un riesgo presente en las zonas de procesos y envasado?",
+                options: [
+                    "Exposición a químicos y toxicidad",
+                    "Radiación ionizante",
+                    "Explosión/incendio y altas temperaturas"
+                ],
+                correct: 1,
+                explanation: "Los riesgos en zonas de proceso incluyen: explosión/incendio, toxicidad, altas temperaturas, exposición a químicos, atrapamiento, choque eléctrico, colisión con montacargas y ruido excesivo. NO hay riesgo de radiación ionizante."
+            },
+            {
+                question: "¿Cuál es uno de los principales riesgos de caída en la planta?",
+                options: [
+                    "Escaleras sin pasamanos",
+                    "Superficies resbaladizas por derrames de surfactantes (extremadamente resbaladizos)",
+                    "Pisos con desniveles pronunciados"
+                ],
+                correct: 1,
+                explanation: "Uno de los principales riesgos son las superficies resbaladizas, especialmente por derrames incidentales de surfactantes que son EXTREMADAMENTE resbaladizos. También hay riesgo por mangueras, cables, rejillas y desniveles."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let userName = "";
+        let answered = false;
+
+        function startQuiz() {
+            const nameInput = document.getElementById('userName');
+            userName = nameInput.value.trim();
+            
+            if (!userName) {
+                alert('Por favor, ingrese su nombre completo antes de comenzar.');
+                nameInput.focus();
+                return;
+            }
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizScreen').style.display = 'block';
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            answered = false;
+            const question = questions[currentQuestion];
+            
+            // Update progress
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            // Update question number and score
+            document.getElementById('questionNumber').textContent = `Pregunta ${currentQuestion + 1} de ${questions.length}`;
+            document.getElementById('currentScore').textContent = `Puntuación: ${score}/${currentQuestion}`;
+            
+            // Load question
+            document.getElementById('questionText').textContent = question.question;
+            
+            // Load options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            const letters = ['A', 'B', 'C'];
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.onclick = () => selectAnswer(index);
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Hide feedback and next button
+            document.getElementById('feedback').classList.remove('show', 'correct', 'incorrect');
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answered) return;
+            
+            answered = true;
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            const feedback = document.getElementById('feedback');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackText = document.getElementById('feedbackText');
+            
+            // Disable all options
+            options.forEach(opt => opt.classList.add('disabled'));
+            
+            // Mark selected option
+            options[selectedIndex].classList.add('selected');
+            
+            // Check if correct
+            const isCorrect = selectedIndex === question.correct;
+            
+            if (isCorrect) {
+                score++;
+                options[selectedIndex].classList.add('correct');
+                feedback.classList.add('correct');
+                feedbackTitle.innerHTML = '✅ ¡Correcto!';
+            } else {
+                options[selectedIndex].classList.add('incorrect');
+                options[question.correct].classList.add('correct');
+                feedback.classList.add('incorrect');
+                feedbackTitle.innerHTML = '❌ Incorrecto';
+            }
+            
+            feedbackText.textContent = question.explanation;
+            feedback.classList.add('show');
+            
+            // Update score
+            document.getElementById('currentScore').textContent = `Puntuación: ${score}/${currentQuestion + 1}`;
+            
+            // Show next button
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quizScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+            
+            const percentage = (score / questions.length) * 100;
+            const passed = score >= 7;
+            
+            const resultsIcon = document.getElementById('resultsIcon');
+            const resultsTitle = document.getElementById('resultsTitle');
+            const resultsScore = document.getElementById('resultsScore');
+            const resultsMessage = document.getElementById('resultsMessage');
+            const certificateContainer = document.getElementById('certificateContainer');
+            
+            resultsScore.textContent = `${score} / ${questions.length}`;
+            resultsScore.style.color = passed ? 'var(--verde-exito)' : 'var(--rojo-error)';
+            
+            if (passed) {
+                resultsIcon.textContent = '🎉';
+                resultsTitle.textContent = '¡Felicitaciones!';
+                resultsTitle.style.color = 'var(--verde-exito)';
+                resultsMessage.innerHTML = `Ha aprobado el examen de inducción de seguridad con <strong>${percentage.toFixed(0)}%</strong> de aciertos.<br>Está autorizado para ingresar a las instalaciones de Polaquimia.`;
+                
+                // Generate certificate
+                const today = new Date().toLocaleDateString('es-MX', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                certificateContainer.innerHTML = `
+                    <div class="certificate">
+                        <div class="certificate-header">
+                            <div class="certificate-logo">🌿 polaquimia</div>
+                            <div class="certificate-subtitle">Planta Tlaxcala</div>
+                        </div>
+                        <div class="certificate-title">CERTIFICADO DE APROBACIÓN</div>
+                        <div class="certificate-text">Este documento certifica que</div>
+                        <div class="certificate-name">${userName}</div>
+                        <div class="certificate-text">
+                            ha completado satisfactoriamente el <strong>Curso de Inducción de Seguridad para Visitantes</strong> 
+                            de la Planta Polaquimia Tlaxcala y ha demostrado conocimiento adecuado de los protocolos 
+                            de seguridad, salud ocupacional, higiene y medio ambiente.
+                        </div>
+                        <div class="certificate-footer">
+                            <div class="certificate-date">
+                                <strong>Fecha de certificación:</strong><br>${today}
+                            </div>
+                            <div class="certificate-score-detail">
+                                <strong>Calificación:</strong><br>${score}/${questions.length} (${percentage.toFixed(0)}%)
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="window.print()" style="margin: 20px auto; display: block;">
+                        🖨️ Imprimir Certificado
+                    </button>
+                `;
+            } else {
+                resultsIcon.textContent = '📚';
+                resultsTitle.textContent = 'Resultado Insuficiente';
+                resultsTitle.style.color = 'var(--rojo-error)';
+                resultsMessage.innerHTML = `Ha obtenido <strong>${score}</strong> respuestas correctas de <strong>${questions.length}</strong> (${percentage.toFixed(0)}%).<br><br>
+                    Se requiere un mínimo de <strong>7 respuestas correctas (70%)</strong> para aprobar.<br><br>
+                    Le invitamos a revisar el material de inducción nuevamente y volver a presentar el examen.`;
+                
+                certificateContainer.innerHTML = `
+                    <div class="info-box" style="margin-top: 30px;">
+                        <h3>💡 Recomendaciones</h3>
+                        <ul>
+                            <li>Revise cuidadosamente el video de inducción o la presentación de PowerPoint</li>
+                            <li>Preste especial atención a: EPP obligatorio, sistema de emergencias y seguridad peatonal</li>
+                            <li>Consulte con su anfitrión cualquier duda antes de volver a presentar el examen</li>
+                            <li>Tome el tiempo necesario para comprender todos los protocolos de seguridad</li>
+                        </ul>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
